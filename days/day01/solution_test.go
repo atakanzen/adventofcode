@@ -18,7 +18,7 @@ func TestPart1Example(t *testing.T) {
 	if example == "" {
 		t.Skip("paste the example into example")
 	}
-	if got := Part1(example); got != exampleWant1 {
+	if got := Part1(aoc.Example(example)); got != exampleWant1 {
 		t.Errorf("Part1(example) = %v, want %v", got, exampleWant1)
 	}
 }
@@ -27,7 +27,7 @@ func TestPart2Example(t *testing.T) {
 	if example == "" {
 		t.Skip("paste the example into example")
 	}
-	if got := Part2(example); got != exampleWant2 {
+	if got := Part2(aoc.Example(example)); got != exampleWant2 {
 		t.Errorf("Part2(example) = %v, want %v", got, exampleWant2)
 	}
 }

@@ -56,8 +56,40 @@ func TestInputPathPrefersCallerDir(t *testing.T) {
 	if got := inputPath(filepath.Join(withInput, "solution.go")); got != want {
 		t.Errorf("inputPath = %q, want %q", got, want)
 	}
-	if got := inputPath(filepath.Join(t.TempDir(), "solution.go")); got != "input.txt" {
-		t.Errorf("inputPath fallback = %q, want %q", got, "input.txt")
+}
+
+func TestInputPathMissingEverywhereNamesCallerDir(t *testing.T) {
+	t.Chdir(t.TempDir())
+	dir := t.TempDir()
+	want := filepath.Join(dir, "input.txt")
+	if got := inputPath(filepath.Join(dir, "solution.go")); got != want {
+		t.Errorf("inputPath = %q, want %q", got, want)
+	}
+}
+
+func TestInputPathFallsBackToWorkingDir(t *testing.T) {
+	t.Chdir(t.TempDir())
+	writeFile(t, ".", "input.txt", "x")
+	if got := inputPath("example.com/mod/days/day01/solution.go"); got != "input.txt" {
+		t.Errorf("inputPath = %q, want %q", got, "input.txt")
+	}
+}
+
+func TestExampleTrimsSurroundingNewlines(t *testing.T) {
+	got := Example("\n  a\nb\n")
+	if want := "  a\nb"; got != want {
+		t.Errorf("Example = %q, want %q", got, want)
+	}
+}
+
+func TestRunAllowsDifferentPartTypes(t *testing.T) {
+	p := writeFile(t, t.TempDir(), "input.txt", "5")
+	var buf bytes.Buffer
+	if err := run(&buf, p, func(s string) int { return len(s) }, func(s string) string { return s + "!" }); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(buf.String(), "Part 2: 5!") {
+		t.Errorf("output %q missing %q", buf.String(), "Part 2: 5!")
 	}
 }
 

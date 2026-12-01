@@ -19,6 +19,12 @@ func ReadInput(path string) (string, error) {
 	return strings.TrimRight(string(b), "\r\n"), nil
 }
 
+// Example strips the newlines that surround an example pasted into a raw
+// string literal, so it reaches the solution shaped like ReadInput's output.
+func Example(s string) string {
+	return strings.TrimRight(strings.TrimLeft(s, "\r\n"), "\r\n")
+}
+
 // Lines splits s on newlines, dropping any carriage returns.
 func Lines(s string) []string {
 	lines := strings.Split(s, "\n")

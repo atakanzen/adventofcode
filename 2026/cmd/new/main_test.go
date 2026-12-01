@@ -5,6 +5,7 @@ import (
 	"go/token"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -62,5 +63,19 @@ func TestScaffoldRefusesExisting(t *testing.T) {
 	}
 	if got, _ := os.ReadFile(sol); string(got) != "keep" {
 		t.Errorf("solution.go = %q, want it untouched", got)
+	}
+}
+
+func TestScaffoldUsesYear(t *testing.T) {
+	root := t.TempDir()
+	if err := scaffold(root, 3); err != nil {
+		t.Fatal(err)
+	}
+	sol, err := os.ReadFile(filepath.Join(root, "days", "day03", "solution.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "https://adventofcode.com/2026/day/3"; !strings.Contains(string(sol), want) {
+		t.Errorf("solution.go missing %q:\n%s", want, sol)
 	}
 }

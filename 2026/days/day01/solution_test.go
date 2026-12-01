@@ -3,16 +3,38 @@ package main
 import (
 	"testing"
 
-	"github.com/atakanzen/adventofcode2026/internal/aoc"
+	"github.com/atakanzen/adventofcode/2026/internal/aoc"
 )
 
 // Paste the puzzle's example and its expected answers here.
-const example = ``
+const example = `
+57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
+`
 
-const exampleWant1, exampleWant2 = 0, 0
+const exampleWant1, exampleWant2 = 186276, 193050
 
 // Fill these in after submitting, so refactors can't silently break them.
-const answer1, answer2 = 0, 0
+const answer1, answer2 = 145344468, 11290448
 
 func TestPart1Example(t *testing.T) {
 	if example == "" {

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/atakanzen/adventofcode2026/internal/aoc"
+	"github.com/atakanzen/adventofcode/2026/internal/aoc"
 )
 
 type idCount struct{ id, count int }

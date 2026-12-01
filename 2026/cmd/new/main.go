@@ -16,7 +16,10 @@ import (
 //go:embed templates/*.tmpl
 var templates embed.FS
 
-const lastDay = 12
+const (
+	year    = 2026
+	lastDay = 12
+)
 
 func main() {
 	if len(os.Args) != 2 {
@@ -66,7 +69,7 @@ func scaffold(root string, day int) error {
 		if err != nil {
 			return err
 		}
-		err = tmpl.ExecuteTemplate(f, name+".tmpl", struct{ Day int }{day})
+		err = tmpl.ExecuteTemplate(f, name+".tmpl", struct{ Year, Day int }{year, day})
 		if cerr := f.Close(); err == nil {
 			err = cerr
 		}

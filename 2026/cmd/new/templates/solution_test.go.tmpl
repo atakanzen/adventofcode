@@ -8,6 +8,7 @@ import (
 
 // Paste the puzzle's example and its expected answers here.
 const example = ``
+const example2 = ``
 
 const exampleWant1, exampleWant2 = 0, 0
 
@@ -24,10 +25,10 @@ func TestPart1Example(t *testing.T) {
 }
 
 func TestPart2Example(t *testing.T) {
-	if example == "" {
+	if example2 == "" {
 		t.Skip("paste the example into example")
 	}
-	if got := Part2(aoc.Example(example)); got != exampleWant2 {
+	if got := Part2(aoc.Example(example2)); got != exampleWant2 {
 		t.Errorf("Part2(example) = %v, want %v", got, exampleWant2)
 	}
 }
